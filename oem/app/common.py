@@ -576,6 +576,26 @@ BETA_NOTICE = (
 )
 
 
+# Streamlit slides a closed sidebar off the screen but leaves its buttons and links in the keyboard's Tab order, so
+# on a phone or narrow window Tab walks through ~20 controls nobody can see (#161). Hiding the closed sidebar takes
+# them out of the Tab order; the short delay lets the closing slide finish first. Opening the sidebar is unchanged.
+CLOSED_SIDEBAR_CSS = (
+    "<style>"
+    # Streamlit 1.69 marks the closed sidebar data-collapsed="true"; some versions use aria-expanded="false" instead.
+    # Everything inside too: some Streamlit elements (help icons, footer links) set their own visibility.
+    'section[data-testid="stSidebar"]:is([data-collapsed="true"],[aria-expanded="false"]),'
+    'section[data-testid="stSidebar"]:is([data-collapsed="true"],[aria-expanded="false"]) *'
+    "{visibility:hidden !important;transition:visibility 0s linear .3s !important;}"
+    'section[data-testid="stSidebar"]:is([data-collapsed="false"],[aria-expanded="true"]){visibility:visible;}'
+    "</style>"
+)
+
+
+def hide_closed_sidebar() -> None:
+    """Keep the closed sidebar out of the keyboard's Tab order (call once per page run)."""
+    st.html(CLOSED_SIDEBAR_CSS)
+
+
 def render_beta_banner() -> None:
     """The beta notice at the top of every page, until the visitor dismisses it for this session."""
     if st.session_state.get("beta_banner_dismissed"):
