@@ -1,8 +1,24 @@
 # Governance
 
-HuMeta is an early-stage open-source project. This document describes
-how decisions are made today and how governance is expected to grow as the
-community does. It will be revised with contributors' input.
+HuMeta is an early-stage open-source project run by
+[STEMEd+ Commons](https://stemedplus.org/), its managing organization. This
+document describes how decisions are made today and how governance is expected
+to grow as the community does. It will be revised with contributors' input.
+
+## Managing organization
+
+STEMEd+ Commons runs HuMeta: it hosts the project under the
+[stemedplus](https://github.com/stemedplus) GitHub organization, and its
+[governance group](https://stemedplus.org/governance/) oversees HuMeta until
+HuMeta has its own steering committee (see Planned evolution). The STEMEd+
+governance group reviews major plans, such as grant proposals that commit the
+project, and changes to this document. Day-to-day decisions stay with HuMeta's
+maintainers, as described below.
+
+As the managing organization, STEMEd+ Commons is responsible for coordinating
+HuMeta's developers and contributors, supporting and training its users,
+keeping the software and its records secure and reliable, maintaining this
+governance, and planning for HuMeta's long-term sustainability.
 
 ## Roles
 
@@ -15,7 +31,8 @@ community does. It will be revised with contributors' input.
 * **Maintainers**: contributors with merge rights to the code; they review pull
   requests, triage issues, and cut releases.
 * **Project lead**: currently the founding maintainer, who sets direction and
-  resolves disputes until a steering committee is formed.
+  resolves disputes until a steering committee is formed, with oversight from
+  the STEMEd+ governance group.
 
 Current maintainers are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
 
@@ -35,6 +52,26 @@ Current maintainers are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
   codes are not allowed once data may exist; add a new entry instead.
 * If consensus cannot be reached, the project lead decides and records the
   reasoning in the issue.
+* **The roadmap.** [ROADMAP.md](ROADMAP.md) sets HuMeta's priorities. Anyone
+  can suggest a change in an issue; adding, dropping, or reordering a priority
+  is a larger change (a `proposal` issue, open at least 14 days). Maintainers
+  review the roadmap at least once a year and share it with the STEMEd+
+  governance group.
+* **Releases and security.** Maintainers merge changes and cut releases.
+  Changes reach `main` only through reviewed pull requests with passing checks.
+  Vulnerabilities are reported and fixed as described in
+  [SECURITY.md](SECURITY.md).
+
+## Licensing
+
+The portal's code is under the GNU AGPL v3.0 or later ([LICENSE](LICENSE)).
+The HuMeta profile is under CC BY-SA 4.0 in
+[humeta-profile](https://github.com/stemedplus/humeta-profile), and HuMeta
+Library records are under CC BY-SA 4.0 (see the library's
+[LICENSE.md](https://github.com/stemedplus/humeta-library/blob/main/LICENSE.md)).
+Contributors agree that their contributions are released under these
+licenses. Changing a license is a larger change (a `proposal` issue, open at
+least 14 days) and also needs the STEMEd+ governance group's approval.
 
 ## Construct mappings
 
@@ -54,9 +91,13 @@ be invited by existing maintainers. Ask if you are interested.
 ## Planned evolution
 
 As outside contributors and partner institutions join, the project intends to
-form a **steering committee** (including researchers from several institutions
-and at least one member focused on research ethics and data privacy) and to
-consider a fiscal home or managing organization for long-term sustainability.
+form a **HuMeta steering committee** (including researchers from several
+institutions and at least one member focused on research ethics and data
+privacy), working within STEMEd+ Commons. The committee's charter will be
+drafted with the STEMEd+ governance group and proposed for public comment like
+any larger change. Once it is formed, the steering committee takes over the
+project lead's role in resolving disputes, and STEMEd+ Commons remains HuMeta's
+managing organization.
 
 ## Contact
 
